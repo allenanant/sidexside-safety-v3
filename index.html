@@ -1,0 +1,3098 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>sidexside - You shouldn't have to walk home alone</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://unpkg.com/@lottiefiles/lottie-player@2.0.8/dist/lottie-player.js"></script>
+  <style>
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #fff;
+      color: #050505;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page-wrapper {
+      width: 100%;
+      overflow: hidden;
+    }
+
+    /* Content constraint - keeps backgrounds full-width, content centered */
+    .section-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    /* ==================== ANIMATIONS ==================== */
+
+    /* Scroll reveal base states */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .reveal-left {
+      opacity: 0;
+      transform: translateX(-40px);
+      transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .reveal-left.visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .reveal-right {
+      opacity: 0;
+      transform: translateX(40px);
+      transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .reveal-right.visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .reveal-scale {
+      opacity: 0;
+      transform: scale(0.9);
+      transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .reveal-scale.visible {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    /* Stagger delays for child elements */
+    .stagger-1 { transition-delay: 0.1s; }
+    .stagger-2 { transition-delay: 0.2s; }
+    .stagger-3 { transition-delay: 0.3s; }
+    .stagger-4 { transition-delay: 0.4s; }
+    .stagger-5 { transition-delay: 0.5s; }
+
+    /* Hero entrance animation */
+    @keyframes heroFadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes heroPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.02); }
+    }
+
+    .hero-content .pill-badge {
+      animation: heroFadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.2s both;
+    }
+
+    .hero-content .hero-title {
+      animation: heroFadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.4s both;
+    }
+
+    .hero-content .hero-desc {
+      animation: heroFadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.6s both;
+    }
+
+    .hero-content .email-capture {
+      animation: heroFadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.8s both;
+    }
+
+    /* Card hover effects */
+    .stat-card,
+    .step-card,
+    .bento-feature-card,
+    .story-card,
+    .safety-card,
+    .impact-card {
+      transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .stat-card:hover,
+    .impact-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.12);
+    }
+
+    .step-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 32px rgba(7, 108, 199, 0.2);
+    }
+
+    .bento-feature-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+    }
+
+    .story-card:hover,
+    .safety-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 32px rgba(7, 108, 199, 0.15);
+    }
+
+    /* Button hover pulse */
+    .apply-btn:hover,
+    .email-btn:hover,
+    .contact-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(254, 242, 0, 0.35);
+    }
+
+    /* Green dot pulse */
+    @keyframes dotPulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.6; transform: scale(1.4); }
+    }
+
+    .green-dot {
+      animation: dotPulse 2s ease-in-out infinite;
+    }
+
+    /* Section pill slide-in */
+    .section-pill {
+      transition: transform 0.3s ease;
+    }
+
+    .section-pill:hover {
+      transform: scale(1.05);
+    }
+
+    /* FAQ accordion hover */
+    .faq-item {
+      transition: background 0.3s ease;
+    }
+
+    .faq-item:hover {
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    /* Floating animation for app phones */
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-12px); }
+    }
+
+    .phones-row {
+      animation: float 4s ease-in-out infinite;
+    }
+
+    /* Walker ground shimmer */
+    @keyframes groundShimmer {
+      0% { background-position: -200px 0; }
+      100% { background-position: 200px 0; }
+    }
+
+    /* Comparison table row highlight */
+    .compare-table .table-row:not(.header-row):hover {
+      background: rgba(255, 255, 255, 0.05);
+      transition: background 0.3s ease;
+    }
+
+    /* Reduce motion for accessibility */
+    @media (prefers-reduced-motion: reduce) {
+      .reveal, .reveal-left, .reveal-right, .reveal-scale {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+      .hero-content .pill-badge,
+      .hero-content .hero-title,
+      .hero-content .hero-desc,
+      .hero-content .email-capture {
+        animation: none;
+      }
+      .phones-row { animation: none; }
+      .green-dot { animation: none; }
+    }
+
+    /* ==================== SECTION 1: HERO ==================== */
+    .hero-section {
+      position: relative;
+      min-height: 100vh;
+      background: linear-gradient(180deg, #076CC7 0%, #0558A3 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 100px 60px 100px 60px;
+      overflow: hidden;
+    }
+
+    /* Walking Women - Lottie Animation */
+    .walkers {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 300px;
+      pointer-events: none;
+      z-index: 2;
+      overflow: hidden;
+    }
+
+    .walker-pair {
+      position: absolute;
+      bottom: -30px;
+      display: flex;
+      align-items: flex-end;
+      gap: 0;
+      animation: walkAcross 35s linear infinite;
+    }
+
+    @keyframes walkAcross {
+      0% { transform: translateX(-280px); }
+      100% { transform: translateX(calc(100vw + 140px)); }
+    }
+
+    .walker-pair lottie-player {
+      width: 300px;
+      height: 300px;
+    }
+
+    /* Mirror the second walker slightly for variety */
+    .walker-pair lottie-player:nth-child(2) {
+      margin-left: -170px;
+      margin-bottom: -15px;
+      transform: scaleX(-1) scale(0.82);
+    }
+
+    .walker-ground {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 20px;
+      background: #111111;
+      border-top: 2px solid #222222;
+    }
+
+    /* Dashed center line */
+    .walker-ground::before {
+      content: '';
+      position: absolute;
+      top: 8px;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: repeating-linear-gradient(
+        90deg,
+        rgba(255,255,255,0.3) 0px,
+        rgba(255,255,255,0.3) 20px,
+        transparent 20px,
+        transparent 40px
+      );
+    }
+
+    .hero-section::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: radial-gradient(ellipse 140% 120% at 50% 25%, rgba(255,255,255,0.12) 0%, rgba(255,255,255,0) 70%);
+      pointer-events: none;
+    }
+
+    /* Navigation - Floating Glass Pill (from live site) */
+    nav#navbar {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: auto;
+      max-width: calc(100% - 32px);
+      z-index: 1000;
+      padding: 0;
+      transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .nav-content {
+      display: flex;
+      align-items: center;
+      gap: 0;
+      background: rgba(15, 15, 20, 0.65);
+      backdrop-filter: blur(24px) saturate(180%);
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 100px;
+      padding: 10px 10px 10px 24px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.15), 0 1px 2px rgba(0, 0, 0, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    nav#navbar.scrolled .nav-content {
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(24px) saturate(180%);
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      border: 1px solid rgba(0, 0, 0, 0.06);
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08), 0 1px 2px rgba(0, 0, 0, 0.04), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+    }
+
+    .logo {
+      font-size: 22px;
+      font-weight: 900;
+      letter-spacing: -0.04em;
+      color: #fff;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      padding-right: 20px;
+      margin-right: 20px;
+      border-right: 1px solid rgba(255, 255, 255, 0.15);
+      transition: all 0.4s;
+      flex-shrink: 0;
+    }
+
+    nav#navbar.scrolled .logo {
+      color: #050505;
+      border-right-color: rgba(0, 0, 0, 0.1);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      align-items: center;
+      list-style: none;
+    }
+
+    .nav-link {
+      font-size: 13px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.75);
+      text-decoration: none;
+      transition: all 0.3s;
+      position: relative;
+      white-space: nowrap;
+      padding: 6px 0;
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: 2px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 0;
+      height: 2px;
+      background: #FEF200;
+      border-radius: 1px;
+      transition: width 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .nav-link:hover { color: #fff; }
+    nav#navbar.scrolled .nav-link { color: rgba(0, 0, 0, 0.55); }
+    nav#navbar.scrolled .nav-link:hover { color: #050505; }
+    .nav-link:hover::after { width: 100%; }
+    nav#navbar.scrolled .nav-link::after { background: #076CC7; }
+
+    .nav-cta {
+      background: #FEF200;
+      color: #050505;
+      padding: 10px 24px;
+      border-radius: 100px;
+      font-size: 13px;
+      font-weight: 800;
+      text-decoration: none;
+      transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+      position: relative;
+      overflow: hidden;
+      margin-left: 8px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .nav-cta::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+      transition: left 0.5s;
+    }
+
+    .nav-cta:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(254, 242, 0, 0.4);
+    }
+
+    .nav-cta:hover::before { left: 100%; }
+
+    nav#navbar.scrolled .nav-cta {
+      background: #076CC7;
+      color: #fff;
+    }
+
+    nav#navbar.scrolled .nav-cta:hover {
+      box-shadow: 0 6px 20px rgba(7, 108, 199, 0.35);
+    }
+
+    /* Mobile Menu Button */
+    .mobile-menu-btn {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 8px;
+      z-index: 1001;
+    }
+
+    .mobile-menu-btn span {
+      width: 20px;
+      height: 2px;
+      background: #fff;
+      transition: all 0.3s;
+      border-radius: 1px;
+    }
+
+    nav#navbar.scrolled .mobile-menu-btn span { background: #050505; }
+
+    .mobile-menu-btn.active span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+    .mobile-menu-btn.active span:nth-child(2) { opacity: 0; }
+    .mobile-menu-btn.active span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+
+    /* Mobile Menu Overlay */
+    .mobile-menu-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      visibility: hidden;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .mobile-menu-overlay::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(5, 5, 5, 0.5);
+      opacity: 0;
+      transition: opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .mobile-menu-overlay.active { visibility: visible; pointer-events: auto; }
+    .mobile-menu-overlay.active::before { opacity: 1; }
+
+    .mobile-menu-panel {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 320px;
+      max-width: 85vw;
+      height: 100%;
+      background: #fff;
+      padding: 100px 32px 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transform: translateX(100%);
+      transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .mobile-menu-overlay.active .mobile-menu-panel { transform: translateX(0); }
+
+    .mobile-menu-link {
+      font-size: 18px;
+      font-weight: 700;
+      color: #050505;
+      text-decoration: none;
+      padding: 16px 0;
+      border-bottom: 1px solid #E8EBF0;
+      transition: color 0.3s;
+    }
+
+    .mobile-menu-link:hover { color: #076CC7; }
+
+    .mobile-menu-cta {
+      display: block;
+      text-align: center;
+      background: #076CC7;
+      color: #fff;
+      padding: 18px 28px;
+      border-radius: 100px;
+      font-size: 16px;
+      font-weight: 700;
+      text-decoration: none;
+      margin-top: 16px;
+      transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .mobile-menu-cta:hover {
+      background: #0558a3;
+      transform: translateY(-2px);
+    }
+
+    /* Hero Content */
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .pill-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      background: rgba(255, 255, 255, 0.094);
+      border: 1px solid rgba(255, 255, 255, 0.188);
+      border-radius: 9999px;
+    }
+
+    .pill-badge .green-dot {
+      width: 8px;
+      height: 8px;
+      background: #22C55E;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .pill-badge span {
+      font-size: 13px;
+      font-weight: 500;
+      color: #fff;
+    }
+
+    .hero-headline {
+      margin-top: 28px;
+      text-align: center;
+    }
+
+    .hero-headline h1 {
+      font-size: 54px;
+      font-weight: 800;
+      letter-spacing: -1.5px;
+      line-height: 1.1;
+      color: #fff;
+    }
+
+    .hero-headline h1 .yellow {
+      color: #FEF200;
+      display: block;
+    }
+
+    .hero-sub {
+      margin-top: 20px;
+      max-width: 560px;
+      font-size: 16px;
+      font-weight: 400;
+      color: rgba(255, 255, 255, 0.8);
+      line-height: 1.6;
+      text-align: center;
+    }
+
+    .hero-input-row {
+      margin-top: 32px;
+      display: flex;
+      align-items: center;
+      width: 440px;
+      max-width: 100%;
+      padding: 4px 4px 4px 0;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.133);
+      border-radius: 9999px;
+    }
+
+    .hero-input-row input {
+      flex: 1;
+      padding: 16px 24px;
+      background: transparent;
+      border: none;
+      outline: none;
+      font-family: 'Inter', sans-serif;
+      font-size: 15px;
+      color: #fff;
+    }
+
+    .hero-input-row input::placeholder {
+      color: rgba(255, 255, 255, 0.4);
+    }
+
+    .hero-input-row .join-btn {
+      padding: 16px 28px;
+      background: #FEF200;
+      border: none;
+      border-radius: 9999px;
+      font-family: 'Inter', sans-serif;
+      font-size: 15px;
+      font-weight: 600;
+      color: #050505;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    /* ==================== SECTION 2: PROBLEM + MISSION + HOW IT WORKS ==================== */
+
+    /* Problem Section */
+    .problem-section {
+      background: #fff;
+      padding: 60px;
+      display: flex;
+      flex-direction: column;
+      gap: 36px;
+    }
+
+    .section-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px 20px;
+      border-radius: 9999px;
+      font-size: 14px;
+      font-weight: 600;
+      align-self: flex-start;
+    }
+
+    .section-pill.blue {
+      background: rgba(7, 108, 199, 0.094);
+      color: #076CC7;
+    }
+
+    .section-pill.white-ghost {
+      background: rgba(255, 255, 255, 0.094);
+      border: 1px solid rgba(255, 255, 255, 0.188);
+      color: #fff;
+      font-size: 13px;
+    }
+
+    .section-pill.small {
+      padding: 6px 16px;
+      font-size: 13px;
+    }
+
+    .problem-title {
+      font-size: 36px;
+      font-weight: 700;
+      line-height: 1.15;
+      color: #050505;
+      max-width: 800px;
+    }
+
+    .bento-row {
+      display: flex;
+      gap: 20px;
+    }
+
+    .bento-col {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .stat-card {
+      background: #fff;
+      border: 1px solid #E8EBF0;
+      border-radius: 16px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .stat-card .stat-num {
+      font-size: 42px;
+      font-weight: 800;
+      color: #076CC7;
+      line-height: 1;
+    }
+
+    .stat-card .stat-label {
+      font-size: 16px;
+      font-weight: 600;
+      color: #050505;
+    }
+
+    .stat-card .stat-desc {
+      font-size: 14px;
+      font-weight: 400;
+      color: #5A5A6A;
+      line-height: 1.5;
+    }
+
+    .campus-night-img {
+      width: 100%;
+      height: 340px;
+      object-fit: cover;
+      border-radius: 20px;
+      border: 1px solid #E8EBF0;
+    }
+
+    .comparison-card {
+      background: #fff;
+      border: 1px solid #E8EBF0;
+      border-radius: 16px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .comp-row {
+      display: flex;
+      gap: 16px;
+    }
+
+    .comp-col {
+      flex: 1;
+      border-radius: 12px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .comp-col.old {
+      background: #F5F7FA;
+    }
+
+    .comp-col.new {
+      background: #EEF0F4;
+      border: 1px solid rgba(7, 108, 199, 0.094);
+    }
+
+    .comp-col .comp-label {
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .comp-col.old .comp-label {
+      color: #8A8F98;
+    }
+
+    .comp-col.new .comp-label {
+      color: #076CC7;
+    }
+
+    .comp-col .comp-item {
+      font-size: 13px;
+      font-weight: 400;
+    }
+
+    .comp-col.old .comp-item {
+      color: #5A5A6A;
+    }
+
+    .comp-col.new .comp-item {
+      color: #050505;
+    }
+
+    /* Mission Section */
+    .mission-section {
+      background: #076CC7;
+      padding: 80px 60px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+    }
+
+    .mission-text {
+      font-size: 20px;
+      font-weight: 400;
+      color: rgba(255, 255, 255, 0.8);
+      line-height: 1.6;
+      text-align: center;
+      max-width: 800px;
+    }
+
+    .mission-highlight {
+      display: inline-block;
+      padding: 10px 28px;
+      background: #FEF200;
+      border-radius: 12px;
+    }
+
+    .mission-highlight span {
+      font-size: 22px;
+      font-weight: 700;
+      color: #076CC7;
+      line-height: 1.5;
+      text-align: center;
+    }
+
+    /* How It Works Section */
+    .how-it-works-section {
+      background: #076CC7;
+      padding: 60px;
+      display: flex;
+      flex-direction: column;
+      gap: 36px;
+    }
+
+    .hiw-title {
+      font-size: 36px;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .steps-row {
+      display: flex;
+      gap: 20px;
+    }
+
+    .step-card {
+      flex: 1;
+      background: rgba(255, 255, 255, 0.071);
+      border: 1px solid rgba(255, 255, 255, 0.133);
+      border-radius: 16px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .step-num-wrap {
+      display: inline-flex;
+      padding: 8px 16px;
+      background: #076CC7;
+      border-radius: 12px;
+      align-self: flex-start;
+    }
+
+    .step-num {
+      font-size: 36px;
+      font-weight: 800;
+      color: #FEF200;
+      line-height: 1;
+    }
+
+    .step-card .step-icon {
+      color: #FEF200;
+    }
+
+    .step-card .step-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .step-card .step-desc {
+      font-size: 14px;
+      font-weight: 400;
+      color: rgba(255, 255, 255, 0.667);
+      line-height: 1.6;
+    }
+
+    /* ==================== SECTION 3: APP PREVIEW + FEATURES ==================== */
+    .app-features-section {
+      padding: 60px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 60px;
+    }
+
+    /* App Preview */
+    .app-preview {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 48px;
+      width: 100%;
+    }
+
+    .app-preview-title {
+      font-size: 36px;
+      font-weight: 700;
+      color: #050505;
+      text-align: center;
+    }
+
+    .phones-row {
+      position: relative;
+      width: 620px;
+      height: 480px;
+      margin: 0 auto;
+    }
+
+    .phone-frame {
+      position: absolute;
+      border-radius: 32px;
+      overflow: hidden;
+      border: 1px solid #E8EBF0;
+    }
+
+    .phone-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .phone-1 {
+      left: 0;
+      top: 16px;
+      width: 220px;
+      height: 440px;
+      box-shadow: 0 8px 40px rgba(7, 108, 199, 0.125);
+    }
+
+    .phone-2 {
+      left: 190px;
+      top: 0;
+      width: 240px;
+      height: 480px;
+      box-shadow: 0 12px 60px rgba(7, 108, 199, 0.188), 0 4px 20px rgba(7, 108, 199, 0.094);
+      z-index: 2;
+    }
+
+    .phone-3 {
+      left: 400px;
+      top: 16px;
+      width: 220px;
+      height: 440px;
+      box-shadow: 0 8px 40px rgba(7, 108, 199, 0.125);
+    }
+
+    /* Features */
+    .features-section {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 48px;
+      width: 100%;
+    }
+
+    .features-title {
+      font-size: 36px;
+      font-weight: 700;
+      color: #050505;
+      text-align: center;
+    }
+
+    .bento-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      width: 100%;
+    }
+
+    .bento-top-row {
+      display: flex;
+      gap: 16px;
+      width: 100%;
+    }
+
+    .feature-large-card {
+      flex: 1;
+      background: #fff;
+      border: 1px solid #E8EBF0;
+      border-radius: 16px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      height: 400px;
+      overflow: hidden;
+    }
+
+    .feature-large-card .feature-img {
+      flex: 1;
+      border-radius: 12px;
+      object-fit: cover;
+      width: 100%;
+      min-height: 0;
+    }
+
+    .feature-tag {
+      display: inline-flex;
+      padding: 4px 12px;
+      border-radius: 9999px;
+      font-size: 12px;
+      font-weight: 600;
+      align-self: flex-start;
+    }
+
+    .feature-tag.blue {
+      background: rgba(7, 108, 199, 0.094);
+      color: #076CC7;
+    }
+
+    .feature-tag.grey {
+      background: #EEF0F4;
+      color: #5A5A6A;
+    }
+
+    .feature-card-title {
+      font-size: 22px;
+      font-weight: 700;
+      color: #050505;
+    }
+
+    .feature-card-desc {
+      font-size: 15px;
+      font-weight: 400;
+      color: #5A5A6A;
+      line-height: 1.5;
+    }
+
+    .small-cards-col {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .small-feature-card {
+      flex: 1;
+      background: #fff;
+      border: 1px solid #E8EBF0;
+      border-radius: 16px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .small-feature-card .card-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: #050505;
+    }
+
+    .small-feature-card .card-desc {
+      font-size: 14px;
+      font-weight: 400;
+      color: #5A5A6A;
+      line-height: 1.5;
+    }
+
+    .bento-mid-row {
+      display: flex;
+      gap: 16px;
+      width: 100%;
+    }
+
+    .mid-card {
+      flex: 1;
+      background: #fff;
+      border: 1px solid #E8EBF0;
+      border-radius: 16px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .mid-card .card-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: #050505;
+    }
+
+    .mid-card .card-desc {
+      font-size: 14px;
+      font-weight: 400;
+      color: #5A5A6A;
+      line-height: 1.5;
+    }
+
+    .accent-block {
+      width: 280px;
+      flex-shrink: 0;
+      background: rgba(7, 108, 199, 0.063);
+      border: 1px solid #E8EBF0;
+      border-radius: 20px;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .accent-block .accent-icon {
+      color: #076CC7;
+    }
+
+    .accent-block .accent-text {
+      font-size: 16px;
+      font-weight: 600;
+      color: #076CC7;
+      text-align: center;
+    }
+
+    .full-width-card {
+      background: #fff;
+      border: 1px solid #E8EBF0;
+      border-radius: 16px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .full-card-title {
+      font-size: 24px;
+      font-weight: 700;
+      color: #050505;
+    }
+
+    .full-card-desc {
+      font-size: 15px;
+      font-weight: 400;
+      color: #5A5A6A;
+      line-height: 1.6;
+    }
+
+    .pills-row {
+      display: flex;
+      gap: 12px;
+    }
+
+    .info-pill {
+      display: inline-flex;
+      padding: 8px 16px;
+      background: #EEF0F4;
+      border: 1px solid #E8EBF0;
+      border-radius: 9999px;
+      font-size: 13px;
+      font-weight: 500;
+      color: #5A5A6A;
+    }
+
+    /* ==================== SECTION 4: STORIES + SAFETY + COMPARISON ==================== */
+    .stories-safety-section {
+      background: linear-gradient(180deg, #076CC7 0%, #0558A3 100%);
+      padding: 60px;
+      display: flex;
+      flex-direction: column;
+      gap: 80px;
+    }
+
+    /* Stories */
+    .stories-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 48px;
+    }
+
+    .stories-title {
+      font-size: 36px;
+      font-weight: 700;
+      color: #fff;
+      text-align: center;
+    }
+
+    .stories-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      width: 100%;
+    }
+
+    .stories-row {
+      display: flex;
+      gap: 20px;
+    }
+
+    .story-card {
+      flex: 1;
+      background: rgba(255, 255, 255, 0.125);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 16px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .story-card .story-icon {
+      color: #FEF200;
+    }
+
+    .story-card .story-tag {
+      font-size: 13px;
+      font-weight: 500;
+      color: #FEF200;
+    }
+
+    .story-card .story-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .story-card .story-desc {
+      font-size: 15px;
+      font-weight: 400;
+      color: rgba(255, 255, 255, 0.667);
+      line-height: 1.5;
+    }
+
+    /* Safety Features */
+    .safety-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 48px;
+    }
+
+    .safety-title {
+      font-size: 36px;
+      font-weight: 700;
+      color: #fff;
+      text-align: center;
+    }
+
+    .safety-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      width: 100%;
+    }
+
+    .safety-row {
+      display: flex;
+      gap: 20px;
+    }
+
+    .safety-card {
+      flex: 1;
+      background: rgba(255, 255, 255, 0.125);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 16px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .safety-card .safety-icon {
+      color: #FEF200;
+    }
+
+    .safety-card .safety-card-title {
+      font-size: 18px;
+      font-weight: 600;
+      color: #fff;
+    }
+
+    .safety-card .safety-card-desc {
+      font-size: 14px;
+      font-weight: 400;
+      color: rgba(255, 255, 255, 0.667);
+      line-height: 1.5;
+    }
+
+    /* Comparison Table */
+    .compare-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 48px;
+    }
+
+    .compare-title {
+      font-size: 36px;
+      font-weight: 700;
+      color: #fff;
+      text-align: center;
+    }
+
+    .compare-table {
+      width: 100%;
+      border-radius: 16px;
+      overflow: hidden;
+      background: rgba(255, 255, 255, 0.125);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .compare-table .table-row {
+      display: flex;
+      padding: 14px 0;
+    }
+
+    .compare-table .table-row:not(:last-child) {
+      border-bottom: 1px solid rgba(255, 255, 255, 0.082);
+    }
+
+    .compare-table .table-row.header-row {
+      background: rgba(255, 255, 255, 0.031);
+      padding: 16px 0;
+    }
+
+    .compare-table .table-cell {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      padding: 0 20px;
+    }
+
+    .compare-table .table-cell:not(:first-child) {
+      justify-content: center;
+    }
+
+    .compare-table .table-cell.sxs-col {
+      background: rgba(254, 242, 0, 0.094);
+    }
+
+    .compare-table .header-row .table-cell {
+      font-size: 14px;
+      font-weight: 600;
+      color: #fff;
+    }
+
+    .compare-table .header-row .table-cell.sxs-col {
+      background: #FEF200;
+      color: #050505;
+      font-weight: 700;
+    }
+
+    .compare-table .header-row .table-cell:not(:first-child):not(.sxs-col) {
+      color: rgba(255, 255, 255, 0.667);
+    }
+
+    .compare-table .table-row:not(.header-row) .table-cell:first-child {
+      font-size: 14px;
+      font-weight: 400;
+      color: rgba(255, 255, 255, 0.8);
+    }
+
+    .check-green {
+      font-size: 18px;
+      font-weight: 700;
+      color: #22C55E;
+    }
+
+    .check-muted {
+      font-size: 16px;
+      font-weight: 400;
+      color: #6BAF7C;
+    }
+
+    .cross-grey {
+      font-size: 16px;
+      font-weight: 400;
+      color: #8A8F98;
+    }
+
+    /* ==================== SECTION 5: AMBASSADOR + IMPACT + FAQ + CTA ==================== */
+    .bottom-sections {
+      padding: 0 80px;
+    }
+
+    /* Ambassador */
+    .ambassador-section {
+      padding: 80px 40px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 48px;
+    }
+
+    .amb-title {
+      font-size: 36px;
+      font-weight: 800;
+      letter-spacing: -1.5px;
+      color: #050505;
+      text-align: center;
+    }
+
+    .amb-desc {
+      max-width: 560px;
+      font-size: 16px;
+      font-weight: 400;
+      color: #5A5A6A;
+      line-height: 1.6;
+      text-align: center;
+    }
+
+    .amb-grid {
+      display: flex;
+      gap: 24px;
+      width: 100%;
+    }
+
+    .benefits-card {
+      flex: 1;
+      background: #fff;
+      border: 1px solid #E8EBF0;
+      border-radius: 16px;
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .benefits-card .benefits-title {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      color: #050505;
+    }
+
+    .benefit-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .benefit-icon {
+      width: 28px;
+      height: 28px;
+      background: #076CC7;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .benefit-icon i,
+    .benefit-icon svg {
+      color: #fff !important;
+      stroke: #fff !important;
+      width: 14px;
+      height: 14px;
+    }
+
+    .benefit-item span {
+      font-size: 16px;
+      font-weight: 500;
+      color: #050505;
+    }
+
+    .apply-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 32px;
+      background: #FEF200;
+      border-radius: 9999px;
+      font-size: 15px;
+      font-weight: 700;
+      color: #050505;
+      text-decoration: none;
+      align-self: flex-start;
+      border: none;
+      cursor: pointer;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .map-visual {
+      flex: 1;
+      height: 320px;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid #E8EBF0;
+    }
+
+    .map-visual img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* Impact */
+    .impact-section {
+      padding: 80px 40px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 48px;
+    }
+
+    .impact-title {
+      font-size: 36px;
+      font-weight: 800;
+      letter-spacing: -1.5px;
+      color: #050505;
+      text-align: center;
+      white-space: pre-line;
+    }
+
+    .impact-cards {
+      display: flex;
+      gap: 24px;
+      width: 100%;
+    }
+
+    .impact-card {
+      flex: 1;
+      background: #fff;
+      border: 1px solid #E8EBF0;
+      border-radius: 16px;
+      padding: 32px 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .impact-icon-wrap {
+      width: 48px;
+      height: 48px;
+      background: #076CC7;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .impact-icon-wrap i,
+    .impact-icon-wrap svg {
+      color: #fff !important;
+      stroke: #fff !important;
+      width: 24px;
+      height: 24px;
+    }
+
+    .impact-num {
+      font-size: 42px;
+      font-weight: 800;
+      letter-spacing: -2px;
+      color: #076CC7;
+    }
+
+    .impact-label {
+      font-size: 16px;
+      font-weight: 600;
+      color: #050505;
+    }
+
+    .impact-desc {
+      font-size: 14px;
+      font-weight: 400;
+      color: #5A5A6A;
+      line-height: 1.5;
+      text-align: center;
+      max-width: 220px;
+    }
+
+    .impact-tagline {
+      max-width: 540px;
+      font-size: 17px;
+      font-weight: 500;
+      color: #5A5A6A;
+      line-height: 1.5;
+      text-align: center;
+    }
+
+    /* FAQ */
+    .faq-section {
+      padding: 80px 40px 60px 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 48px;
+    }
+
+    .faq-grid {
+      display: flex;
+      gap: 64px;
+    }
+
+    .faq-left {
+      width: 360px;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .faq-left-title {
+      font-size: 32px;
+      font-weight: 800;
+      letter-spacing: -1px;
+      color: #050505;
+    }
+
+    .faq-left-desc {
+      font-size: 16px;
+      font-weight: 400;
+      color: #5A5A6A;
+      line-height: 1.6;
+      max-width: 320px;
+    }
+
+    .contact-btn {
+      display: inline-flex;
+      padding: 12px 24px;
+      background: #EEF0F4;
+      border-radius: 9999px;
+      font-size: 14px;
+      font-weight: 600;
+      color: #050505;
+      text-decoration: none;
+      align-self: flex-start;
+      border: none;
+      cursor: pointer;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .faq-right {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .faq-item {
+      padding: 20px 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .faq-item:not(:last-child) {
+      border-bottom: 1px solid #E8EBF0;
+    }
+
+    .faq-question {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      width: 100%;
+    }
+
+    .faq-question span {
+      font-size: 16px;
+      font-weight: 600;
+      color: #050505;
+    }
+
+    .faq-question .faq-toggle {
+      font-size: 22px;
+      font-weight: 400;
+      color: #8A8F98;
+      user-select: none;
+    }
+
+    .faq-answer {
+      font-size: 14px;
+      font-weight: 400;
+      color: #5A5A6A;
+      line-height: 1.6;
+      margin-top: 12px;
+    }
+
+    /* Download - hidden per Allen's request */
+    .download-section {
+      display: none;
+    }
+
+    .download-title {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      color: #050505;
+      text-align: center;
+      max-width: 700px;
+    }
+
+    .download-desc {
+      font-size: 15px;
+      font-weight: 400;
+      color: #5A5A6A;
+      text-align: center;
+    }
+
+    .store-badges {
+      display: flex;
+      gap: 16px;
+      margin-top: 16px;
+    }
+
+    .store-badge {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 20px;
+      background: #fff;
+      border: 1px solid #E8EBF0;
+      border-radius: 12px;
+      text-decoration: none;
+    }
+
+    .store-badge .badge-icon {
+      color: #050505;
+    }
+
+    .store-badge .badge-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .store-badge .badge-text small {
+      font-size: 10px;
+      font-weight: 400;
+      color: #5A5A6A;
+    }
+
+    .store-badge .badge-text strong {
+      font-size: 16px;
+      font-weight: 600;
+      color: #050505;
+    }
+
+    .store-badge .soon-tag {
+      padding: 4px 8px;
+      background: #FEF200;
+      border-radius: 9999px;
+      font-size: 10px;
+      font-weight: 700;
+      color: #050505;
+    }
+
+    /* Final CTA */
+    .final-cta-section {
+      padding: 80px 40px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .cta-card {
+      width: 100%;
+      background: linear-gradient(135deg, #076CC7 0%, #0558A3 100%);
+      border-radius: 16px;
+      padding: 60px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .cta-card .cta-title {
+      font-size: 32px;
+      font-weight: 800;
+      letter-spacing: -1px;
+      line-height: 1.2;
+      color: #fff;
+      text-align: center;
+      white-space: pre-line;
+    }
+
+    .cta-card .cta-desc {
+      font-size: 16px;
+      font-weight: 400;
+      color: rgba(255, 255, 255, 0.733);
+      text-align: center;
+    }
+
+    .cta-form {
+      display: flex;
+      align-items: center;
+      padding: 6px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.133);
+      border-radius: 9999px;
+    }
+
+    .cta-form input {
+      width: 300px;
+      padding: 12px 20px;
+      background: transparent;
+      border: none;
+      outline: none;
+      font-family: 'Inter', sans-serif;
+      font-size: 15px;
+      color: #fff;
+    }
+
+    .cta-form input::placeholder {
+      color: rgba(255, 255, 255, 0.4);
+    }
+
+    .cta-form .cta-btn {
+      padding: 14px 28px;
+      background: #FEF200;
+      border: none;
+      border-radius: 9999px;
+      font-family: 'Inter', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      color: #050505;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .cta-card .cta-note {
+      font-size: 13px;
+      font-weight: 400;
+      color: rgba(255, 255, 255, 0.533);
+    }
+
+    /* Footer */
+    .footer {
+      background: #EEF0F4;
+      border-top: 1px solid #E8EBF0;
+      padding: 36px 60px;
+      margin-left: -80px;
+      margin-right: -80px;
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+    }
+
+    .footer-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .footer-logo {
+      font-size: 22px;
+      font-weight: 900;
+      letter-spacing: -0.8px;
+      color: #050505;
+      text-decoration: none;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .footer-links a {
+      font-size: 13px;
+      font-weight: 500;
+      color: #5A5A6A;
+      text-decoration: none;
+    }
+
+    .footer-links a:hover {
+      color: #050505;
+    }
+
+    .footer-socials {
+      display: flex;
+      gap: 16px;
+    }
+
+    .footer-socials a {
+      color: #8A8F98;
+    }
+
+    .footer-socials a:hover {
+      color: #050505;
+    }
+
+    .footer-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 24px;
+      border-top: 1px solid #E8EBF0;
+    }
+
+    .footer-bottom span {
+      font-size: 12px;
+      font-weight: 400;
+      color: #8A8F98;
+    }
+
+    /* ==================== RESPONSIVE: TABLET (max-width: 1024px) ==================== */
+    @media (max-width: 1024px) {
+      .hero-section {
+        padding: 100px 40px 100px 40px;
+      }
+
+      .problem-section,
+      .how-it-works-section,
+      .app-features-section,
+      .stories-safety-section {
+        padding: 40px;
+      }
+
+      .mission-section {
+        padding: 60px 40px;
+      }
+
+      nav#navbar { top: 12px; max-width: calc(100% - 24px); }
+      .nav-content { padding: 8px 12px 8px 20px; }
+      .logo { font-size: 20px; padding-right: 0; margin-right: 0; border-right: none; }
+      .nav-links { display: none; }
+      .mobile-menu-btn { display: flex; }
+
+      .bento-row {
+        flex-direction: column;
+      }
+
+      .steps-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .stories-row {
+        flex-direction: column;
+      }
+
+      .safety-row {
+        flex-wrap: wrap;
+      }
+
+      .safety-row .safety-card {
+        flex: 1 1 calc(50% - 10px);
+      }
+
+      .safety-row .safety-card:nth-child(3) {
+        flex: 1 1 100%;
+      }
+
+      .amb-grid {
+        flex-direction: column;
+      }
+
+      .impact-cards {
+        flex-direction: column;
+      }
+
+      .faq-grid {
+        flex-direction: column;
+        gap: 32px;
+      }
+
+      .faq-left {
+        width: 100%;
+      }
+
+      .compare-table .table-cell {
+        font-size: 13px;
+        padding: 0 12px;
+      }
+
+      .phones-row {
+        width: 480px;
+        height: 380px;
+      }
+
+      .phone-1 {
+        width: 170px;
+        height: 340px;
+        top: 12px;
+      }
+
+      .phone-2 {
+        width: 190px;
+        height: 380px;
+        left: 145px;
+      }
+
+      .phone-3 {
+        width: 170px;
+        height: 340px;
+        left: 310px;
+        top: 12px;
+      }
+
+      .walkers {
+        height: 200px;
+      }
+
+      .walker-pair lottie-player {
+        width: 200px;
+        height: 200px;
+      }
+
+      .walker-pair lottie-player:nth-child(2) {
+        margin-left: -110px;
+        margin-bottom: -10px;
+      }
+
+      .bottom-sections {
+        padding: 0 40px;
+      }
+
+      .bento-top-row {
+        flex-direction: column;
+      }
+
+      .bento-mid-row {
+        flex-direction: column;
+      }
+
+      .accent-block {
+        width: 100%;
+      }
+
+      .feature-large-card {
+        height: auto;
+      }
+    }
+
+    /* ==================== RESPONSIVE: MOBILE (max-width: 768px) ==================== */
+    @media (max-width: 768px) {
+      .hero-section {
+        padding: 80px 24px 80px 24px;
+      }
+
+      .problem-section,
+      .how-it-works-section,
+      .app-features-section,
+      .stories-safety-section {
+        padding: 24px;
+      }
+
+      .mission-section {
+        padding: 48px 24px;
+      }
+
+      .nav-links { display: none; }
+      .mobile-menu-btn { display: flex; }
+
+      .nav-cta {
+        padding: 8px 16px;
+        font-size: 13px;
+      }
+
+      .hero-headline h1 {
+        font-size: 36px;
+        letter-spacing: -1px;
+      }
+
+      .hero-sub {
+        font-size: 14px;
+        max-width: 100%;
+      }
+
+      .hero-input-row {
+        width: 100%;
+        max-width: 100%;
+        flex-direction: column;
+        border-radius: 16px;
+        padding: 4px;
+      }
+
+      .hero-input-row input {
+        width: 100%;
+        padding: 14px 16px;
+        font-size: 14px;
+      }
+
+      .hero-input-row .join-btn {
+        width: 100%;
+        padding: 14px 20px;
+        font-size: 14px;
+        border-radius: 12px;
+      }
+
+      .problem-title,
+      .hiw-title,
+      .features-title,
+      .stories-title,
+      .safety-title,
+      .compare-title,
+      .amb-title,
+      .impact-title {
+        font-size: 28px;
+      }
+
+      .app-preview-title {
+        font-size: 28px;
+      }
+
+      .mission-text {
+        font-size: 16px;
+      }
+
+      .mission-highlight span {
+        font-size: 18px;
+      }
+
+      .mission-highlight {
+        padding: 8px 20px;
+        border-radius: 10px;
+      }
+
+      .stat-card .stat-num {
+        font-size: 32px;
+      }
+
+      .step-num {
+        font-size: 28px;
+      }
+
+      .steps-row {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+
+      .bento-row {
+        flex-direction: column;
+      }
+
+      .bento-top-row {
+        flex-direction: column;
+      }
+
+      .bento-mid-row {
+        flex-direction: column;
+      }
+
+      .stories-row {
+        flex-direction: column;
+      }
+
+      .safety-row {
+        flex-direction: column;
+      }
+
+      .safety-row .safety-card {
+        flex: 1 1 100%;
+      }
+
+      .impact-cards {
+        flex-direction: column;
+      }
+
+      .faq-grid {
+        flex-direction: column;
+        gap: 24px;
+      }
+
+      .faq-left {
+        width: 100%;
+      }
+
+      .faq-left-title {
+        font-size: 26px;
+      }
+
+      .compare-table .table-cell {
+        font-size: 11px;
+        padding: 0 6px;
+        text-align: center;
+      }
+
+      .compare-table .table-cell:first-child {
+        flex: 0 0 80px;
+        text-align: left;
+      }
+
+      .compare-table .table-row {
+        padding: 10px 0;
+      }
+
+      .compare-table .header-row .table-cell {
+        font-size: 11px;
+      }
+
+      .phones-row {
+        width: 100%;
+        max-width: 340px;
+        height: auto;
+        aspect-ratio: 620 / 480;
+      }
+
+      .phone-1 {
+        width: 35.5%;
+        height: 91.7%;
+        top: 3.3%;
+        left: 0;
+      }
+
+      .phone-2 {
+        width: 38.7%;
+        height: 100%;
+        left: 30.6%;
+        top: 0;
+      }
+
+      .phone-3 {
+        width: 35.5%;
+        height: 91.7%;
+        left: 64.5%;
+        top: 3.3%;
+      }
+
+      .amb-grid {
+        flex-direction: column;
+      }
+
+      .store-badges {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .store-badge {
+        width: 100%;
+        max-width: 260px;
+        justify-content: center;
+      }
+
+      .cta-form {
+        flex-direction: column;
+        border-radius: 16px;
+        width: 100%;
+        max-width: 100%;
+      }
+
+      .cta-form input {
+        width: 100%;
+        padding: 14px 16px;
+        font-size: 14px;
+      }
+
+      .cta-form .cta-btn {
+        width: 100%;
+        padding: 14px 20px;
+        font-size: 14px;
+        border-radius: 12px;
+      }
+
+      .footer {
+        padding: 28px 24px;
+      }
+
+      .footer-top {
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+      }
+
+      .footer-links {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 16px;
+      }
+
+      .footer-bottom {
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+        text-align: center;
+      }
+
+      .bottom-sections {
+        padding: 0 16px;
+      }
+
+      .stat-card,
+      .step-card,
+      .story-card,
+      .safety-card,
+      .comparison-card,
+      .small-feature-card,
+      .mid-card {
+        padding: 16px;
+      }
+
+      .benefits-card {
+        padding: 20px;
+      }
+
+      .impact-card {
+        padding: 24px 16px;
+      }
+
+      .stat-card,
+      .step-card,
+      .story-card,
+      .safety-card,
+      .comparison-card,
+      .small-feature-card,
+      .mid-card,
+      .benefits-card,
+      .impact-card,
+      .feature-large-card {
+        border-radius: 12px;
+      }
+
+      .walkers {
+        height: 225px;
+      }
+
+      .walker-pair lottie-player {
+        width: 225px;
+        height: 225px;
+      }
+
+      .walker-pair lottie-player:nth-child(2) {
+        margin-left: -140px;
+        margin-bottom: -8px;
+      }
+
+      .walker-pair {
+        bottom: -20px;
+      }
+
+      .download-section {
+        display: none;
+      }
+
+      .final-cta-section {
+        padding: 40px 16px;
+      }
+
+      .cta-card {
+        padding: 32px 20px;
+      }
+
+      .cta-card .cta-title {
+        font-size: 24px;
+      }
+
+      .faq-section {
+        padding: 40px 16px;
+      }
+
+      .ambassador-section,
+      .impact-section {
+        padding: 40px 16px;
+      }
+
+      .full-card-title {
+        font-size: 20px;
+      }
+
+      .feature-card-title {
+        font-size: 18px;
+      }
+
+      .feature-large-card {
+        height: auto;
+      }
+
+      .accent-block {
+        width: 100%;
+      }
+
+      .section-pill {
+        padding: 6px 14px;
+        font-size: 12px;
+      }
+
+      .section-pill.small {
+        padding: 5px 12px;
+        font-size: 11px;
+      }
+
+      .pills-row {
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .map-visual {
+        height: 220px;
+      }
+
+      .impact-num {
+        font-size: 32px;
+      }
+
+      .comp-row {
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .campus-night-img {
+        height: 200px;
+      }
+
+      .faq-question span {
+        font-size: 15px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-wrapper">
+
+    <!-- ==================== SECTION 1: HERO ==================== -->
+    <section class="hero-section">
+      <nav id="navbar">
+        <div class="nav-content">
+          <a href="#" class="logo">
+            <img src="https://sidexside.ai/wp-content/uploads/2026/02/sidexside-logo-mark.png" alt="sidexside Logo" style="height: 32px; width: auto;">
+          </a>
+          <div class="nav-links">
+            <a href="#mission" class="nav-link">Our Mission</a>
+            <a href="#how-it-works" class="nav-link">How it Works</a>
+            <a href="#features" class="nav-link">Features</a>
+            <a href="#safety" class="nav-link">Trust &amp; Safety</a>
+            <a href="#ambassador" class="nav-link">Become an Ambassador</a>
+            <a href="#waitlist" class="nav-cta">Join Waitlist</a>
+          </div>
+          <button class="mobile-menu-btn" aria-label="Menu">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </nav>
+
+      <div class="mobile-menu-overlay" id="mobileMenu">
+        <div class="mobile-menu-panel">
+          <a href="#mission" class="mobile-menu-link">Our Mission</a>
+          <a href="#how-it-works" class="mobile-menu-link">How it Works</a>
+          <a href="#features" class="mobile-menu-link">Features</a>
+          <a href="#safety" class="mobile-menu-link">Trust &amp; Safety</a>
+          <a href="#ambassador" class="mobile-menu-link">Become an Ambassador</a>
+          <a href="#waitlist" class="mobile-menu-cta">Join Waitlist</a>
+        </div>
+      </div>
+
+      <div class="hero-content">
+        <div class="pill-badge">
+          <div class="green-dot"></div>
+          <span>Walking beside you, not behind you</span>
+        </div>
+
+        <div class="hero-headline">
+          <h1>You shouldn't have to<span class="yellow">walk home alone.</span></h1>
+        </div>
+
+        <p class="hero-sub">sidexside connects you with verified women students heading your way. So every walk, day or night, has someone beside you. Find your person in minutes, not maybes.</p>
+
+        <div class="hero-input-row">
+          <input type="email" placeholder="Enter your email address">
+          <button class="join-btn">Join Waitlist</button>
+        </div>
+      </div>
+
+      <!-- Walking Women - Lottie -->
+      <div class="walkers">
+        <div class="walker-ground"></div>
+        <div class="walker-pair">
+          <lottie-player src="walker-clean.json" background="transparent" speed="0.7" loop autoplay></lottie-player>
+          <lottie-player src="walker2-clean.json" background="transparent" speed="0.75" loop autoplay></lottie-player>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 2: PROBLEM + MISSION + HOW IT WORKS ==================== -->
+
+    <!-- Problem Section -->
+    <section class="problem-section">
+      <div class="section-pill blue">The Numbers</div>
+      <h2 class="problem-title">1 in 3 women feel unsafe walking home. From campus, from work, from anywhere.</h2>
+
+      <div class="bento-row">
+        <div class="bento-col">
+          <div class="stat-card">
+            <span class="stat-num">45 min</span>
+            <span class="stat-label">Average escort wait</span>
+            <p class="stat-desc">That's how long you'll wait for a campus escort at some universities. By then, you could've walked home three times.</p>
+          </div>
+          <div class="stat-card">
+            <span class="stat-num">4</span>
+            <span class="stat-label">Blue light calls in 20 years</span>
+            <p class="stat-desc">One university. 56 blue light boxes. 4 legitimate calls in two decades. But they look great in the campus tour.</p>
+          </div>
+          <div class="stat-card">
+            <span class="stat-num">17%</span>
+            <span class="stat-label">Actually use escorts</span>
+            <p class="stat-desc">Only 17% of students use campus safety escorts. Not because they don't need them. Because the wait is longer than the walk.</p>
+          </div>
+        </div>
+
+        <div class="bento-col">
+          <img src="images/campus-night.png" alt="Campus at night" class="campus-night-img">
+          <div class="comparison-card">
+            <div class="comp-row">
+              <div class="comp-col old">
+                <span class="comp-label">Campus safety 2026</span>
+                <span class="comp-item">&bull; 45 min escort waits</span>
+                <span class="comp-item">&bull; Blue lights nobody uses</span>
+                <span class="comp-item">&bull; Business hours only</span>
+                <span class="comp-item">&bull; Walk alone anyway</span>
+              </div>
+              <div class="comp-col new">
+                <span class="comp-label">What safety should look like</span>
+                <span class="comp-item">&bull; Instant peer matching</span>
+                <span class="comp-item">&bull; Verified walking partners</span>
+                <span class="comp-item">&bull; Available 24/7</span>
+                <span class="comp-item">&bull; Never walk alone again</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Mission Section -->
+    <section id="mission" class="mission-section">
+      <p class="mission-text">Emergency buttons. Check-in texts. Group chats that go quiet. Women have always found ways to feel safer. And they've always had to work for it.</p>
+      <div class="mission-highlight">
+        <span>You deserve a walking companion, not a workaround.</span>
+      </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section id="how-it-works" class="how-it-works-section">
+      <div class="section-pill white-ghost">Actual Safety</div>
+      <h2 class="hiw-title">How it works</h2>
+
+      <div class="steps-row">
+        <div class="step-card">
+          <div class="step-num-wrap"><span class="step-num">01</span></div>
+          <i data-lucide="smartphone" class="step-icon" style="width:32px;height:32px;"></i>
+          <h3 class="step-title">Open the app</h3>
+          <p class="step-desc">Drop your destination. See verified women heading your way. No waiting around. No scheduling ahead.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num-wrap"><span class="step-num">02</span></div>
+          <i data-lucide="user-check" class="step-icon" style="width:32px;height:32px;"></i>
+          <h3 class="step-title">Pick your person</h3>
+          <p class="step-desc">Identity verified. Selfie checked. You see exactly who you're walking with before you take a single step.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num-wrap"><span class="step-num">03</span></div>
+          <i data-lucide="map-pin" class="step-icon" style="width:32px;height:32px;"></i>
+          <h3 class="step-title">Drop your pin</h3>
+          <p class="step-desc">Share your live location with your circle. They know where you are, where you're headed, and when to expect you.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num-wrap"><span class="step-num">04</span></div>
+          <i data-lucide="heart-handshake" class="step-icon" style="width:32px;height:32px;"></i>
+          <h3 class="step-title">Walk home together</h3>
+          <p class="step-desc">Together. Your circle tracks you live. Safety that moves with you, wherever you go.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 3: APP PREVIEW + FEATURES ==================== -->
+    <section class="app-features-section">
+      <!-- App Preview -->
+      <div class="app-preview">
+        <div class="section-pill blue small">Sneak Peek</div>
+        <h2 class="app-preview-title">See it in action</h2>
+        <div class="phones-row">
+          <div class="phone-frame phone-1">
+            <img src="images/sxs-plan-trip.png" alt="Plan Trip Screen">
+          </div>
+          <div class="phone-frame phone-2">
+            <img src="images/sxs-home.png" alt="Home Screen">
+          </div>
+          <div class="phone-frame phone-3">
+            <img src="images/sxs-match-found.png" alt="Match Found Screen">
+          </div>
+        </div>
+      </div>
+
+      <!-- Features -->
+      <div id="features" class="features-section">
+        <div class="section-pill blue small">What Actually Works</div>
+        <h2 class="features-title">Real protection. Not a pamphlet.</h2>
+
+        <div class="bento-grid">
+          <!-- Top Row -->
+          <div class="bento-top-row">
+            <div class="feature-large-card">
+              <span class="feature-tag blue">Available Now</span>
+              <h3 class="feature-card-title">Available now. Not at midnight.</h3>
+              <p class="feature-card-desc">Campus escorts close at midnight. Blue lights are 200 feet away. sidexside is in your pocket. Right now.</p>
+              <img src="images/feature-available.png" alt="Available now" class="feature-img">
+            </div>
+            <div class="small-cards-col">
+              <div class="small-feature-card">
+                <span class="feature-tag grey">Women Only</span>
+                <h3 class="card-title">Not a security guard.</h3>
+                <p class="card-desc">A verified woman from your campus. Someone who actually gets it.</p>
+              </div>
+              <div class="small-feature-card">
+                <span class="feature-tag grey">Instant</span>
+                <h3 class="card-title">No 45-minute wait</h3>
+                <p class="card-desc">A woman is heading your way right now. Not in 45 minutes when the escort van finds you.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Mid Row -->
+          <div class="bento-mid-row">
+            <div class="mid-card">
+              <span class="feature-tag grey">24/7</span>
+              <h3 class="card-title">No business hours</h3>
+              <p class="card-desc">2am Tuesday. 5am Saturday. Thanksgiving break. sidexside doesn't close.</p>
+            </div>
+            <div class="accent-block">
+              <i data-lucide="shield-check" class="accent-icon" style="width:40px;height:40px;"></i>
+              <span class="accent-text">Always on. Always safe.</span>
+            </div>
+          </div>
+
+          <!-- Full Card -->
+          <div class="full-width-card">
+            <span class="feature-tag blue">The Difference</span>
+            <h3 class="full-card-title">Cameras record. We prevent.</h3>
+            <p class="full-card-desc">Security cameras help after something happens. Blue lights help if you're standing next to one. sidexside helps right now, wherever you are, before anything happens.</p>
+            <div class="pills-row">
+              <span class="info-pill">Women-only community</span>
+              <span class="info-pill">Instant SOS</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 4: STORIES + SAFETY + COMPARISON ==================== -->
+    <section class="stories-safety-section">
+      <!-- Stories -->
+      <div class="stories-wrap">
+        <div class="section-pill white-ghost small">When the System Fails</div>
+        <h2 class="stories-title">Sound familiar?</h2>
+
+        <div class="stories-grid">
+          <div class="stories-row">
+            <div class="story-card">
+              <i data-lucide="book-open" class="story-icon" style="width:24px;height:24px;"></i>
+              <span class="story-tag">The Night Owl</span>
+              <h3 class="story-title">Called the escort. Closed.</h3>
+              <p class="story-desc">Library closes at 2am. You call campus escort. Service hours end at midnight. That was two hours ago. So you walk. Alone.</p>
+            </div>
+            <div class="story-card">
+              <i data-lucide="sunrise" class="story-icon" style="width:24px;height:24px;"></i>
+              <span class="story-tag">The Early Riser</span>
+              <h3 class="story-title">Found the blue light. Broken.</h3>
+              <p class="story-desc">5am. Dark campus. You spot a blue light phone. Walk to it. Out of order. The next one is a 3-minute walk. In the dark.</p>
+            </div>
+          </div>
+          <div class="stories-row">
+            <div class="story-card">
+              <i data-lucide="map-pin" class="story-icon" style="width:24px;height:24px;"></i>
+              <span class="story-tag">The Outsider</span>
+              <h3 class="story-title">Off-campus? Good luck.</h3>
+              <p class="story-desc">Campus safety stops at the campus border. Your apartment is 6 blocks past it. Their jurisdiction ends. Your walk doesn't.</p>
+            </div>
+            <div class="story-card">
+              <i data-lucide="coffee" class="story-icon" style="width:24px;height:24px;"></i>
+              <span class="story-tag">The Patient One</span>
+              <h3 class="story-title">45 minutes in the cold</h3>
+              <p class="story-desc">You called the escort at 11:30pm. It's 12:15am. You're standing outside alone, waiting for the thing that's supposed to keep you from standing outside alone.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Safety Features -->
+      <div id="safety" class="safety-wrap">
+        <div class="section-pill white-ghost small">Built Right</div>
+        <h2 class="safety-title">What your campus should've built</h2>
+
+        <div class="safety-grid">
+          <div class="safety-row">
+            <div class="safety-card">
+              <i data-lucide="shield-check" class="safety-icon" style="width:28px;height:28px;"></i>
+              <h3 class="safety-card-title">Verified Women</h3>
+              <p class="safety-card-desc">Every user is verified through campus ID. No strangers, no unknowns.</p>
+            </div>
+            <div class="safety-card">
+              <i data-lucide="siren" class="safety-icon" style="width:28px;height:28px;"></i>
+              <h3 class="safety-card-title">Instant SOS</h3>
+              <p class="safety-card-desc">One tap sends your location to campus safety and your emergency contacts.</p>
+            </div>
+            <div class="safety-card">
+              <i data-lucide="star" class="safety-icon" style="width:28px;height:28px;"></i>
+              <h3 class="safety-card-title">Real Ratings</h3>
+              <p class="safety-card-desc">Rate every ride. Community accountability keeps everyone honest.</p>
+            </div>
+          </div>
+          <div class="safety-row">
+            <div class="safety-card">
+              <i data-lucide="map" class="safety-icon" style="width:28px;height:28px;"></i>
+              <h3 class="safety-card-title">Live Tracking</h3>
+              <p class="safety-card-desc">Share your real-time location with trusted contacts during every ride.</p>
+            </div>
+            <div class="safety-card">
+              <i data-lucide="lock" class="safety-icon" style="width:28px;height:28px;"></i>
+              <h3 class="safety-card-title">Private</h3>
+              <p class="safety-card-desc">Your data stays yours. No tracking beyond the ride. No selling your info.</p>
+            </div>
+            <div class="safety-card">
+              <i data-lucide="clock-4" class="safety-icon" style="width:28px;height:28px;"></i>
+              <h3 class="safety-card-title">Always On</h3>
+              <p class="safety-card-desc">24/7 availability. No service hours. No waiting. Just go.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Comparison Table -->
+      <div class="compare-wrap">
+        <div class="section-pill white-ghost small">Why sidexside</div>
+        <h2 class="compare-title">There's nothing else like it</h2>
+
+        <div class="compare-table">
+          <div class="table-row header-row">
+            <div class="table-cell">Feature</div>
+            <div class="table-cell sxs-col">sidexside</div>
+            <div class="table-cell">Walking Solo</div>
+            <div class="table-cell">Campus Escort</div>
+            <div class="table-cell">Rideshare</div>
+          </div>
+          <div class="table-row">
+            <div class="table-cell">Women-only community</div>
+            <div class="table-cell sxs-col"><span class="check-green">&#10003;</span></div>
+            <div class="table-cell"><span class="cross-grey">&#10007;</span></div>
+            <div class="table-cell"><span class="cross-grey">&#10007;</span></div>
+            <div class="table-cell"><span class="cross-grey">&#10007;</span></div>
+          </div>
+          <div class="table-row">
+            <div class="table-cell">Instant SOS</div>
+            <div class="table-cell sxs-col"><span class="check-green">&#10003;</span></div>
+            <div class="table-cell"><span class="cross-grey">&#10007;</span></div>
+            <div class="table-cell"><span class="cross-grey">&#10007;</span></div>
+            <div class="table-cell"><span class="cross-grey">&#10007;</span></div>
+          </div>
+          <div class="table-row">
+            <div class="table-cell">Women-only sisterhood</div>
+            <div class="table-cell sxs-col"><span class="check-green">&#10003;</span></div>
+            <div class="table-cell"><span class="cross-grey">&#10007;</span></div>
+            <div class="table-cell"><span class="cross-grey">&#10007;</span></div>
+            <div class="table-cell"><span class="cross-grey">&#10007;</span></div>
+          </div>
+          <div class="table-row">
+            <div class="table-cell">Safety features</div>
+            <div class="table-cell sxs-col"><span class="check-green">&#10003;</span></div>
+            <div class="table-cell"><span class="cross-grey">&#10007;</span></div>
+            <div class="table-cell"><span class="check-muted">&#10003;</span></div>
+            <div class="table-cell"><span class="check-muted">&#10003;</span></div>
+          </div>
+          <div class="table-row">
+            <div class="table-cell">Zero emissions</div>
+            <div class="table-cell sxs-col"><span class="check-green">&#10003;</span></div>
+            <div class="table-cell"><span class="check-muted">&#10003;</span></div>
+            <div class="table-cell"><span class="cross-grey">&#10007;</span></div>
+            <div class="table-cell"><span class="cross-grey">&#10007;</span></div>
+          </div>
+          <div class="table-row">
+            <div class="table-cell">Verified users</div>
+            <div class="table-cell sxs-col"><span class="check-green">&#10003;</span></div>
+            <div class="table-cell"><span class="cross-grey">&#10007;</span></div>
+            <div class="table-cell"><span class="check-muted">&#10003;</span></div>
+            <div class="table-cell"><span class="cross-grey">&#10007;</span></div>
+          </div>
+          <div class="table-row">
+            <div class="table-cell">24/7 available</div>
+            <div class="table-cell sxs-col"><span class="check-green">&#10003;</span></div>
+            <div class="table-cell"><span class="cross-grey">&#10007;</span></div>
+            <div class="table-cell"><span class="cross-grey">&#10007;</span></div>
+            <div class="table-cell"><span class="check-muted">&#10003;</span></div>
+          </div>
+          <div class="table-row">
+            <div class="table-cell">Protect each other</div>
+            <div class="table-cell sxs-col"><span class="check-green">&#10003;</span></div>
+            <div class="table-cell"><span class="cross-grey">&#10007;</span></div>
+            <div class="table-cell"><span class="cross-grey">&#10007;</span></div>
+            <div class="table-cell"><span class="cross-grey">&#10007;</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 5: AMBASSADOR + IMPACT + FAQ + CTA ==================== -->
+    <div class="bottom-sections">
+
+      <!-- Ambassador Section -->
+      <section id="ambassador" class="ambassador-section">
+        <div class="section-pill blue small">Campus Leaders</div>
+        <h2 class="amb-title">Run your campus</h2>
+        <p class="amb-desc">Join the sidexside Ambassador program. Be the face of campus connections, throw launch events, and get exclusive perks.</p>
+
+        <div class="amb-grid">
+          <div class="benefits-card">
+            <h3 class="benefits-title">Ambassador Perks</h3>
+            <div class="benefit-item">
+              <div class="benefit-icon"><i data-lucide="check" style="width:14px;height:14px;"></i></div>
+              <span>Lifetime Free Product</span>
+            </div>
+            <div class="benefit-item">
+              <div class="benefit-icon"><i data-lucide="check" style="width:14px;height:14px;"></i></div>
+              <span>Early Access to New Features</span>
+            </div>
+            <div class="benefit-item">
+              <div class="benefit-icon"><i data-lucide="check" style="width:14px;height:14px;"></i></div>
+              <span>Resume &amp; Leadership Creds</span>
+            </div>
+            <div class="benefit-item">
+              <div class="benefit-icon"><i data-lucide="check" style="width:14px;height:14px;"></i></div>
+              <span>Direct Access to Founders</span>
+            </div>
+            <a href="#" class="apply-btn">
+              Apply Now
+              <i data-lucide="arrow-right" style="width:16px;height:16px;"></i>
+            </a>
+          </div>
+          <div class="map-visual">
+            <img src="images/sxs-campus-map.png" alt="Campus Map">
+          </div>
+        </div>
+      </section>
+
+      <!-- Impact Section -->
+      <section class="impact-section">
+        <div class="section-pill blue small">Our Impact</div>
+        <h2 class="impact-title">Filling the gaps
+they left behind.</h2>
+
+        <div class="impact-cards">
+          <div class="impact-card">
+            <div class="impact-icon-wrap"><i data-lucide="shield" style="width:24px;height:24px;"></i></div>
+            <span class="impact-num">0</span>
+            <span class="impact-label">Walks Covered</span>
+            <p class="impact-desc">Every sidexside walk is a gap in campus safety we filled.</p>
+          </div>
+          <div class="impact-card">
+            <div class="impact-icon-wrap"><i data-lucide="heart" style="width:24px;height:24px;"></i></div>
+            <span class="impact-num">0</span>
+            <span class="impact-label">Hours of Coverage</span>
+            <p class="impact-desc">24/7. No midnight cutoff. No semester breaks.</p>
+          </div>
+          <div class="impact-card">
+            <div class="impact-icon-wrap"><i data-lucide="graduation-cap" style="width:24px;height:24px;"></i></div>
+            <span class="impact-num">0</span>
+            <span class="impact-label">Campuses</span>
+            <p class="impact-desc">Every campus we reach is one where women stop relying on broken systems.</p>
+          </div>
+        </div>
+
+        <p class="impact-tagline">Every step together is a step your university should've taken.</p>
+      </section>
+
+      <!-- FAQ Section -->
+      <section class="faq-section">
+        <div class="faq-grid">
+          <div class="faq-left">
+            <div class="section-pill blue small">FAQ</div>
+            <h2 class="faq-left-title">Got questions?</h2>
+            <p class="faq-left-desc">We've got answers. Can't find what you're looking for?</p>
+            <button class="contact-btn">Contact Support</button>
+          </div>
+          <div class="faq-right">
+            <div class="faq-item">
+              <div class="faq-question" onclick="this.parentElement.classList.toggle('open')">
+                <span>How much does sidexside cost?</span>
+                <span class="faq-toggle">+</span>
+              </div>
+              <p class="faq-answer">$12/month. Your campus spent $200k on blue lights nobody uses.</p>
+            </div>
+            <div class="faq-item">
+              <div class="faq-question" onclick="this.parentElement.classList.toggle('open')">
+                <span>How's this different from campus escort?</span>
+                <span class="faq-toggle">+</span>
+              </div>
+              <p class="faq-answer">Escorts close at midnight, take 45+ min, only go to campus buildings. sidexside is 24/7, instant, and goes wherever you go.</p>
+            </div>
+            <div class="faq-item">
+              <div class="faq-question" onclick="this.parentElement.classList.toggle('open')">
+                <span>What about emergencies?</span>
+                <span class="faq-toggle">+</span>
+              </div>
+              <p class="faq-answer">One tap. Live location to your contacts and our team. Faster than running to a blue light phone.</p>
+            </div>
+            <div class="faq-item">
+              <div class="faq-question" onclick="this.parentElement.classList.toggle('open')">
+                <span>Is sidexside available at my school?</span>
+                <span class="faq-toggle">+</span>
+              </div>
+              <p class="faq-answer">We're launching soon and building our initial campus list. Join the waitlist and we'll notify you when we come to your school. Want to be first? Apply to be a Campus Ambassador!</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Download Section -->
+      <section class="download-section">
+        <div class="section-pill blue small">Coming Soon</div>
+        <h2 class="download-title">Join the waitlist. Get what your campus couldn't give you.</h2>
+        <p class="download-desc">Be the first to know when real safety comes to your school.</p>
+        <div class="store-badges">
+          <a href="#" class="store-badge">
+            <i data-lucide="apple" class="badge-icon" style="width:24px;height:24px;"></i>
+            <div class="badge-text">
+              <small>Download on the</small>
+              <strong>App Store</strong>
+            </div>
+            <span class="soon-tag">Soon</span>
+          </a>
+          <a href="#" class="store-badge">
+            <i data-lucide="play" class="badge-icon" style="width:24px;height:24px;"></i>
+            <div class="badge-text">
+              <small>Get it on</small>
+              <strong>Google Play</strong>
+            </div>
+            <span class="soon-tag">Soon</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- Final CTA -->
+      <section class="final-cta-section">
+        <div class="cta-card">
+          <h2 class="cta-title">Your campus had their chance.
+Coming soon.</h2>
+          <p class="cta-desc">Be the first to know when real safety comes to your school.</p>
+          <div class="cta-form">
+            <input type="email" placeholder="Enter your email">
+            <button class="cta-btn">Join Waitlist</button>
+          </div>
+          <span class="cta-note">Join the waitlist</span>
+        </div>
+      </section>
+
+      <!-- Footer -->
+      <footer class="footer">
+        <div class="footer-top">
+          <a href="#" class="footer-logo">sidexside</a>
+          <ul class="footer-links">
+            <li><a href="#">Privacy</a></li>
+            <li><a href="#">Terms</a></li>
+            <li><a href="#">Contact</a></li>
+            <li><a href="#">Ambassador</a></li>
+          </ul>
+          <div class="footer-socials">
+            <a href="#"><i data-lucide="instagram" style="width:20px;height:20px;"></i></a>
+            <a href="#"><i data-lucide="twitter" style="width:20px;height:20px;"></i></a>
+            <a href="#"><i data-lucide="linkedin" style="width:20px;height:20px;"></i></a>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>&copy; 2026 sidexside Inc. All rights reserved.</span>
+          <span>Made with care for women everywhere.</span>
+        </div>
+      </footer>
+    </div>
+
+  </div>
+
+  <script>
+    lucide.createIcons();
+
+    // Navbar scroll effect
+    window.addEventListener('scroll', function() {
+      var navbar = document.getElementById('navbar');
+      if (navbar) {
+        if (window.pageYOffset > 100) navbar.classList.add('scrolled');
+        else navbar.classList.remove('scrolled');
+      }
+    }, { passive: true });
+
+    // Mobile Menu
+    var mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+    var mobileMenu = document.getElementById('mobileMenu');
+    if (mobileMenuBtn && mobileMenu) {
+      mobileMenuBtn.addEventListener('click', function() {
+        mobileMenuBtn.classList.toggle('active');
+        mobileMenu.classList.toggle('active');
+        document.body.style.overflow = mobileMenu.classList.contains('active') ? 'hidden' : '';
+      });
+      mobileMenu.addEventListener('click', function(e) {
+        if (e.target === mobileMenu) {
+          mobileMenuBtn.classList.remove('active');
+          mobileMenu.classList.remove('active');
+          document.body.style.overflow = '';
+        }
+      });
+      mobileMenu.querySelectorAll('.mobile-menu-link, .mobile-menu-cta').forEach(function(link) {
+        link.addEventListener('click', function() {
+          mobileMenuBtn.classList.remove('active');
+          mobileMenu.classList.remove('active');
+          document.body.style.overflow = '';
+        });
+      });
+    }
+
+    // Scroll reveal animations
+    (function() {
+      // Elements to reveal on scroll
+      var revealSelectors = [
+        '.section-pill',
+        '.problem-title',
+        '.stat-card',
+        '.accent-block',
+        '.mission-title',
+        '.mission-desc',
+        '.how-it-works-section .section-pill',
+        '.how-it-works-section h2',
+        '.step-card',
+        '.phones-row',
+        '.features-section h2',
+        '.bento-feature-card',
+        '.story-card',
+        '.safety-card',
+        '.compare-title',
+        '.compare-table',
+        '.amb-title',
+        '.amb-desc',
+        '.benefits-card',
+        '.impact-title',
+        '.impact-card',
+        '.faq-left',
+        '.faq-right',
+        '.final-cta-section h2',
+        '.final-cta-section .hero-desc',
+        '.final-cta-section .email-capture',
+        '.map-visual'
+      ];
+
+      var allElements = [];
+      revealSelectors.forEach(function(sel) {
+        document.querySelectorAll(sel).forEach(function(el) {
+          if (!el.closest('.hero-section')) {
+            el.classList.add('reveal');
+            allElements.push(el);
+          }
+        });
+      });
+
+      // Stagger cards within their parent
+      ['.stat-card', '.step-card', '.bento-feature-card', '.story-card', '.safety-card', '.impact-card'].forEach(function(sel) {
+        var groups = {};
+        document.querySelectorAll(sel).forEach(function(el) {
+          var parent = el.parentElement;
+          if (!groups[parent]) groups[parent] = [];
+          groups[parent].push(el);
+        });
+        Object.keys(groups).forEach(function(key) {
+          groups[key].forEach(function(el, i) {
+            el.classList.add('stagger-' + Math.min(i + 1, 5));
+          });
+        });
+      });
+
+      var observer = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+
+      allElements.forEach(function(el) { observer.observe(el); });
+    })();
+
+    // Smooth scroll for nav links
+    document.querySelectorAll('a[href^="#"]').forEach(function(anchor) {
+      anchor.addEventListener('click', function(e) {
+        var href = this.getAttribute('href');
+        if (href !== '#') {
+          e.preventDefault();
+          var target = document.querySelector(href);
+          if (target) {
+            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        }
+      });
+    });
+  </script>
+</body>
+</html>
